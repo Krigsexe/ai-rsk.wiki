@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.2 (March 19, 2026)
+
+### Bugfix: crates.io API
+- `ai-rsk update` and version check failed with "Could not reach crates.io"
+- Cause: crates.io requires a `User-Agent` header, curl without it gets HTTP 403
+- Fix: added `User-Agent: ai-rsk` header, increased timeout from 3s to 5s
+
 ## v0.7.1 (March 19, 2026)
 
 ### UX, Pedagogy, Self-Scan Compliance
