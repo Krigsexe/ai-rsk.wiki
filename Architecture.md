@@ -1,15 +1,17 @@
 # Architecture
 
-ai-rsk has a 3-layer detection pipeline.
+ai-rsk has a 3-layer detection pipeline with tree-sitter AST filtering.
 
-## Layer 1 - Built-in Rules (offline, deterministic)
+## Layer 1 - Built-in Rules (offline, deterministic, AST-filtered)
 
-55 YAML rules compiled into the binary via `include_str!`. Each rule has:
+67 YAML rules compiled into the binary via `include_str!`. Each rule has:
 - Pattern(s): regex matching vulnerable code
 - Negation: regex that satisfies the rule (e.g., `helmet()` satisfies missing headers)
 - Agnostic negation: project-wide vs per-file check
 - Category: which profile activates the rule
 - CWE reference: verified on cwe.mitre.org
+
+Tree-sitter AST filter eliminates false positives in comments and Python docstrings. Regex detects patterns, tree-sitter filters context.
 
 Minified files (first line > 500 chars) are auto-skipped.
 
@@ -39,19 +41,21 @@ All auto-installed, auto-updated at each scan.
 
 ```
 src/
-  main.rs          - Pipeline orchestration
-  cli.rs           - Clap CLI (scan, init, check)
-  config.rs        - YAML config loading
-  detect.rs        - Ecosystem detection
-  rules.rs         - Layer 1 scan engine
-  runner.rs        - Layer 2 external tools
-  analyze.rs       - Layer 3 project analysis
-  tools.rs         - Tool management (install, update)
-  types.rs         - Types, report writer
-  init.rs          - Interactive init, LLM files
-  embedded_rules.rs - 55 include_str! entries
-rules/             - 55 YAML rule files
-tests/fixtures/    - Vulnerable + safe fixtures
+  main.rs           - Pipeline orchestration, default command (ai-rsk = ai-rsk scan)
+  cli.rs            - Clap CLI (scan, init, check, update)
+  config.rs         - YAML config loading
+  detect.rs         - Ecosystem detection (JS, Python, Go, Rust)
+  rules.rs          - Layer 1 scan engine, AST integration
+  runner.rs         - Layer 2 external tools
+  analyze.rs        - Layer 3 project analysis
+  tools.rs          - Tool management (install, update, GitHub Releases)
+  types.rs          - Types, security score, report writer
+  init.rs           - Interactive init, LLM discipline for 16 tools
+  embedded_rules.rs - 67 include_str! entries
+  ast_filter.rs     - Tree-sitter AST filter (Python, JS/TS)
+  version.rs        - Version check, self-update
+rules/              - 67 YAML rule files
+tests/fixtures/     - Vulnerable + safe fixtures
 ```
 
 ## LLM Integration

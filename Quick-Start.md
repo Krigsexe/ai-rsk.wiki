@@ -22,7 +22,7 @@ It generates:
 ## 2. Scan
 
 ```bash
-ai-rsk scan           # Security only (default)
+ai-rsk                # Scan current directory (no subcommand needed)
 ai-rsk scan --strict  # Block on warnings too
 ai-rsk scan --full    # Block on everything
 ai-rsk scan --gdpr    # Add GDPR checks
@@ -35,8 +35,14 @@ ai-rsk scan --json    # JSON output for CI/CD
 
 ## 3. Fix and re-scan
 
-The output tells you exactly what to fix, with code examples. Fix, re-run, repeat until exit code 0.
+The output tells you exactly what to fix, with CWE links and code examples. Fix, re-run, repeat until exit code 0.
 
 ## 4. The report
 
-After each scan, ai-rsk writes `.ai-rsk/report.md`. This file is the LLM's mandatory reading before any coding session.
+After each scan, ai-rsk writes `.ai-rsk/report.md` with a Security Score (0-100). This file is the LLM's mandatory reading before any coding session.
+
+## 5. Stay up to date
+
+```bash
+ai-rsk update
+```

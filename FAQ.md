@@ -13,7 +13,7 @@ The justification after `--` is mandatory. An ignore without reason is still fla
 
 ## Does ai-rsk work offline?
 
-Layer 1 (55 built-in rules) works fully offline. Layer 2 (Semgrep, Gitleaks, osv-scanner) needs internet for initial installation and rule updates. Layer 3 (project analysis) works offline.
+Layer 1 (67 built-in rules + tree-sitter AST filter) works fully offline. Layer 2 (Semgrep, Gitleaks, osv-scanner) needs internet for initial installation and rule updates. Layer 3 (project analysis) works offline.
 
 ## Why does ai-rsk block on warnings in --strict mode?
 
@@ -26,6 +26,8 @@ ai-rsk detects common bypass attempts:
 - `--no-verify` in CI (WARN)
 - Removal from prebuild script (WARN)
 - ai-rsk-ignore without justification (still flagged)
+
+Anti-evasion (obfuscation, variable indirection, dataflow) is planned for v1.0.0.
 
 ## Why not just use Semgrep?
 
@@ -43,10 +45,22 @@ ai-rsk is the orchestrator. Semgrep is one of its tools.
 | Language | Layer 1 Rules | Layer 2 (Semgrep) |
 |----------|--------------|-------------------|
 | JavaScript/TypeScript | 39 rules | Full |
-| Python | 4 rules | Full |
+| Python | 16 rules (Django 4, Flask 1, general 7, existing 4) | Full |
 | Go | 2 rules | Full |
 | Rust | Discipline only | Full |
 | HTML | 5 rules | Partial |
+
+## What is the Security Score?
+
+A number from 0 to 100 calculated after each scan. Formula: `100 - (BLOCK * 15 + WARN * 5 + ADVISE * 1)`. Shown in terminal, JSON output, and report.md.
+
+## How do I update ai-rsk?
+
+```bash
+ai-rsk update
+```
+
+This checks crates.io for a newer version and installs it. Uses cargo if available, otherwise downloads from GitHub Releases.
 
 ## How do I contribute rules?
 

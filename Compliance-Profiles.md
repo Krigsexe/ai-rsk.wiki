@@ -4,7 +4,7 @@ ai-rsk supports 5 compliance profiles. Security is always active. Others are opt
 
 ## security (always active)
 
-Covers OWASP Top 10, CWE Top 25, security headers, authentication, cryptography, input validation. 46 YAML rules + core project checks.
+Covers OWASP Top 10, CWE Top 25, security headers, authentication, cryptography, input validation. 58 YAML rules (JS/TS, Python, Go, HTML) + core project checks.
 
 ## gdpr (--gdpr)
 

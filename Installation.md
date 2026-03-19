@@ -38,12 +38,18 @@ cargo install --git https://github.com/Krigsexe/ai-rsk
 
 ```bash
 ai-rsk --version
-ai-rsk scan --help
+ai-rsk --help
+```
+
+## Update
+
+```bash
+ai-rsk update
 ```
 
 ## External tools
 
-ai-rsk automatically installs and manages 3 external tools:
+ai-rsk automatically installs and manages 4 external tools:
 
 | Tool | Purpose | Auto-installed |
 |------|---------|----------------|
@@ -53,3 +59,7 @@ ai-rsk automatically installs and manages 3 external tools:
 | knip | Dead code detection (JS/TS only) | Yes (npm) |
 
 You don't need to install these manually. ai-rsk handles it.
+
+Recommended tools (not required):
+- **rtk** - Token-optimized CLI proxy
+- **cargo-audit** - Rust dependency auditing

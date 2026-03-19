@@ -5,7 +5,7 @@
 <h1 align="center">ai-rsk</h1>
 <p align="center"><strong>Security gate for AI-generated code</strong></p>
 <p align="center">
-  Blocks the build until vulnerabilities are fixed. One Rust binary. 55 rules. 5 compliance profiles.
+  Blocks the build until vulnerabilities are fixed. One Rust binary. 67 rules. 5 compliance profiles. Tree-sitter AST filter.
 </p>
 
 ---
@@ -17,11 +17,11 @@
 | [Installation](Installation) | Pre-built binaries, crates.io, from source |
 | [Quick Start](Quick-Start) | Init, scan, fix, report |
 | [Compliance Profiles](Compliance-Profiles) | Security, GDPR, AI Act, SEO, Accessibility |
-| [Rules Reference](Rules-Reference) | All 55 rules with CWE and severity |
+| [Rules Reference](Rules-Reference) | All 67 rules with CWE and severity |
 | [Configuration](Configuration) | ai-rsk.config.yaml reference |
 | [Architecture](Architecture) | 3-layer pipeline, file structure, LLM integration |
 | [FAQ](FAQ) | False positives, offline mode, bypass detection |
-| [Changelog](Changelog) | v0.1.0 to v0.6.0 |
+| [Changelog](Changelog) | v0.1.0 to v0.7.1 |
 
 ---
 
@@ -42,23 +42,26 @@ Non-developers who build with AI ship these patterns to production.
 ```
 $ ai-rsk scan --all
 
-ai-rsk - Security Gate + Project Analysis
+ai-rsk v0.7.1 - Security Gate + Project Analysis
 ===================================================
   Profiles: security, gdpr, ai-act, seo, a11y
-  Couche 1: 55 rules loaded
+  [1/3] Running external tools...
+  [2/3] Scanning 67 rules...
+  [3/3] Analyzing project structure...
 ===================================================
 
-[BLOCK] TOKEN_IN_LOCALSTORAGE (CWE-922)
+[BLOCK] Token stored in localStorage - accessible to any XSS attack.
   File: src/auth.js:42
+  Ref:  CWE-922 (https://cwe.mitre.org/data/definitions/922.html)
   Fix:  Move token to HttpOnly cookie.
 
-[BLOCK] TRACKING_NO_CONSENT (CWE-359)
-  Fix:  Add Google Consent Mode v2.
-
 ===================================================
+Security Score: 55/100
 Result: BLOCKED (2B 2W 2A)
-Exit code: 1
 ===================================================
+
+  Next: Fix the 2 BLOCK findings first.
+  After fixing, run ai-rsk scan to verify.
 ```
 
 Exit code 1 = build fails. The LLM reads the report, fixes every issue, rebuilds. No exceptions.

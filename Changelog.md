@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.7.1 (March 19, 2026)
+
+### UX, Pedagogy, Self-Scan Compliance
+- Default command: `ai-rsk` without arguments = `ai-rsk scan`
+- `ai-rsk update` command for self-updating
+- Security Score (0-100) in terminal, JSON, and report.md
+- CWE links to cwe.mitre.org in findings
+- Guided next steps after scan ("Fix the 3 BLOCK findings first...")
+- Progress indicators [1/3] [2/3] [3/3]
+- Help with examples on every command
+- Self-scan: ai-rsk passes its own scan at 100/100
+- Documentation: ARCHITECTURE.md, SECURITY.md, README.md, ROADMAP.md updated
+
+## v0.7.0 (March 19, 2026)
+
+### Python Deep Coverage + Tree-sitter AST Filter
+- 12 new Python rules: Django (4), Flask (1), Python general (7)
+- Tree-sitter AST filter: eliminates false positives in comments and docstrings
+- Automatic version check against crates.io
+- Bug fixes: UTF-8 panic, Python detection expanded, SQL f-string regex tightened
+- Tested on 6 real projects (Django 82K, Flask 70K, FastAPI 80K, HTTPie 34K) with 0 false positives
+
 ## v0.6.0 (March 16, 2026)
 
 ### Multi-language + Infrastructure
